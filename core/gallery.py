@@ -221,6 +221,7 @@ class Scanner:
         self.index = index
         self._thread = None
         self._again = False
+        self._report = False         # the next scan writes its totals to the log (see start)
         self.added_total = 0
         self.changes = 0
         self.state = {"running": False, "root": "", "done": 0, "total": 0, "added": 0, "updated": 0, "removed": 0, "failed": 0,
@@ -229,10 +230,13 @@ class Scanner:
     def status(self):
         return dict(self.state)
 
-    def start(self):
+    def start(self, report=False):
+        """report: the scan writes its totals to the log (the first scan, Rescan, a folder added); the scans after each
+        run and the page's own refresh write them only with Settings → Rigstools → Debug on."""
         from .settings import gallery_enabled
         if not gallery_enabled():             # the gallery is turned off in the settings: nothing is indexed
             return
+        self._report = self._report or report
         if self._thread and self._thread.is_alive():
             self._again = True            # a change came in during the scan: scan once more afterwards
             return
@@ -242,8 +246,9 @@ class Scanner:
     def _run(self):
         while True:
             self._again = False
+            report, self._report = self._report, False
             try:
-                self.scan()
+                self.scan(report)
             except Exception as e:
                 logger.warning(f"gallery scan failed: {e}", exc_info=True)
                 self.state["error"] = str(e)
@@ -251,7 +256,7 @@ class Scanner:
                 break
         self.state["running"] = False
 
-    def scan(self):
+    def scan(self, report=True):
         st = self.state
         st.update(running=True, done=0, total=0, added=0, updated=0, removed=0, failed=0, failed_files=[], missing=[], error=None)
         t0 = time.time()
@@ -315,8 +320,10 @@ class Scanner:
         self.added_total += st["added"]
         self.changes += st["added"] + st["updated"] + st["removed"]
         st["last"] = {"finished": st["finished"], "changes": self.changes, "added_total": self.added_total}
-        logger.info(f"Gallery index: {st['done']} pictures checked, {st['added']} added, {st['updated']} updated, "
-                    f"{st['removed']} removed, {st['failed']} unreadable ({time.time() - t0:.1f} s)")
+        from .settings import debug_enabled
+        if report or debug_enabled():
+            logger.info(f"Gallery index: {st['done']} pictures checked, {st['added']} added, {st['updated']} updated, "
+                        f"{st['removed']} removed, {st['failed']} unreadable ({time.time() - t0:.1f} s)")
 
     def _write(self, batch):
         if not batch:

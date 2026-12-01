@@ -3,9 +3,11 @@
 Only pictures of the gallery folders are served. Changing the folder list is allowed from this computer only.
 """
 import asyncio
+import copy
 import ipaddress
 import json
 import os
+import random
 import threading
 from pathlib import Path
 
@@ -46,6 +48,53 @@ def _file_data(path):
         except ValueError:
             workflow = None
     return parameters, workflow
+
+
+# "Again" is off for now (Ivan, 29.11.2026): the code stays, True brings it back (and AGAIN_ON in gallery.js)
+AGAIN_ON = False
+SEED_KEYS = ("seed", "noise_seed")
+
+
+def _again_jobs(path, new_seed, count):
+    """"Again": the ComfyUI prompt of a picture (the graph as the server runs it), count times, with new seeds or the
+    same; and its workflow for the new pictures' data, its seed widgets changed the same way. None — no prompt."""
+    img, metadata = read_metadata(path)
+    img.close()
+    prompt, workflow = metadata.get("prompt"), metadata.get("workflow")
+    try:
+        prompt = json.loads(prompt) if isinstance(prompt, str) else prompt
+        workflow = json.loads(workflow) if isinstance(workflow, str) else workflow
+    except ValueError:
+        return None
+    if not isinstance(prompt, dict) or not prompt:
+        return None
+    if not isinstance(workflow, dict):
+        workflow = None
+    jobs = []
+    for _ in range(count):
+        p, w = copy.deepcopy(prompt), copy.deepcopy(workflow)
+        seeds = 0
+        if new_seed:
+            # every seed written in a node (not wired from another node) gets a new value; the same old value the same
+            # new one, so a saver that keeps the seed for its metadata stays in step with the sampler
+            new, nodes = {}, set()
+            for nid, node in p.items():
+                inputs = node.get("inputs") if isinstance(node, dict) else None
+                for key in SEED_KEYS:
+                    v = (inputs or {}).get(key)
+                    if isinstance(v, int) and not isinstance(v, bool):
+                        inputs[key] = new.setdefault(v, random.randint(1, 2 ** 50))
+                        nodes.add(str(nid))
+            seeds = len(new)
+            for node in (w or {}).get("nodes") or []:
+                vals = node.get("widgets_values") if isinstance(node, dict) else None
+                if str(node.get("id")) in nodes and isinstance(vals, list):
+                    for i, v in enumerate(vals):
+                        if isinstance(v, int) and not isinstance(v, bool) and v in new:
+                            vals[i] = new[v]
+                            break
+        jobs.append({"prompt": _clean(p), "workflow": _clean(w), "seeds": seeds})
+    return jobs
 
 
 def _clean(o):
@@ -148,7 +197,12 @@ def register_routes():
 
     @routes.post("/rigstools/gallery/api/scan")
     async def scan(request):
-        G.get()[1].start()
+        """{report}: true from Rescan — the totals go to the log; the page's own refresh scans quietly."""
+        try:
+            report = bool((await request.json()).get("report"))
+        except ValueError:
+            report = False
+        G.get()[1].start(report)
         return web.json_response({"ok": True})
 
     @routes.get("/rigstools/gallery/api/folders")
@@ -169,7 +223,7 @@ def register_routes():
                 await run(index.add_root, body.get("path", ""), body.get("label"))
         except ValueError as e:
             return web.json_response({"error": str(e)}, status=400)
-        scanner.start()
+        scanner.start(True)
         return web.json_response(await run(G.folders, index))
 
     @routes.get("/rigstools/gallery/api/browse")
@@ -522,6 +576,42 @@ def register_routes():
         await server.send_json("rigstools.gallery", msg, sid)
         return web.json_response({"ok": True})
 
+    @routes.post("/rigstools/gallery/api/paths")
+    async def paths(request):
+        """{ids} -> {paths}: for Copy → File path. From this computer only: the paths on the disk stay off the network."""
+        if not _local(request):
+            return web.json_response({"error": "local_only"}, status=403)
+        ids = [int(i) for i in (await request.json()).get("ids") or []][:1000]
+        index = G.get()[0]
+        rows = await run(lambda: index.db().execute(
+            f"SELECT id, real_path FROM images WHERE id IN ({','.join('?' * len(ids)) or 'NULL'})", ids).fetchall())
+        by = {r["id"]: r["real_path"] for r in rows}
+        return web.json_response({"paths": [by[i] for i in ids if i in by]})
+
+    @routes.post("/rigstools/gallery/api/again")
+    async def again(request):
+        """{ids, seed: new | same, count} -> {jobs: [{id, name, prompt, workflow, seeds}], skipped: [{id, name}]}: the
+        page puts the jobs in the ComfyUI queue itself (POST /prompt), as the Queue button does."""
+        if not AGAIN_ON:
+            return web.json_response({"error": "off"}, status=404)
+        body = await request.json()
+        ids = [int(i) for i in body.get("ids") or []][:100]
+        count = max(1, min(int(body.get("count") or 1), 32))
+        new_seed = body.get("seed", "new") != "same"
+        index = G.get()[0]
+        jobs, skipped = [], []
+        for i in ids:
+            r = await run(lambda: index.db().execute("SELECT real_path, name FROM images WHERE id = ?", (i,)).fetchone())
+            if not r or not os.path.exists(r["real_path"]):
+                skipped.append({"id": i, "name": r["name"] if r else ""})
+                continue
+            got = await run(_again_jobs, r["real_path"], new_seed, count)
+            if not got:
+                skipped.append({"id": i, "name": r["name"]})
+                continue
+            jobs += [dict(j, id=i, name=r["name"]) for j in got]
+        return web.json_response({"jobs": jobs, "skipped": skipped})
+
     # every finished run: scan, so new pictures show in the gallery. Not only the runs that report a picture in the
     # output folder: a save node may write to another connected folder or report nothing. The scan reads only new
     # and changed files, so a run that saved nothing costs a walk of the folders.
@@ -534,7 +624,7 @@ def register_routes():
     queue.task_done = task_done_and_scan
 
     # the first scan starts a few seconds after ComfyUI is up, so it does not slow the start
-    threading.Timer(5.0, lambda: G.get()[1].start()).start()
+    threading.Timer(5.0, lambda: G.get()[1].start(True)).start()
 
 
 register_routes()

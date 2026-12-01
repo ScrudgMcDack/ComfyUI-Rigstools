@@ -9,12 +9,17 @@ const STR = {
     andUp: "and up", more: "{n} more", less: "less", tagAll: "all selected", tagAny: "any of them",
     sort_date: "Newest first", sort_date_asc: "Oldest first", sort_name: "Name", sort_rating: "Rating",
     indexed: "Indexed: {n} pictures", scanning: "Scanning {root}", scanDone: "Up to date", scanError: "Scan failed", unreadable: "Unreadable files: {n}",
-    rootMissing: "Folder not found: {root}", github: "Rigstools on GitHub", badFile: "not a picture or a damaged file", shown: "Shown {n} of {total}",
+    rootMissing: "Folder not found: {root}", github: "Rigstools on GitHub", ghInvite: "Found a bug or looking for updates?", selCount: "Selected {n}", badFile: "not a picture or a damaged file", shown: "Shown {n} of {total}",
     empty: "No pictures match the filters", nothing: "Select a picture", noParams: "No generation data in the file",
     rebuilt: "Parameters rebuilt from the ComfyUI prompt", missing: "not in the file",
     allFolders: "All folders", foldersTitle: "Gallery folders", pathPh: "Full path, e.g. D:\\AI\\outputs", add: "Add", remove: "Remove",
     builtin: "ComfyUI output folder", notFolder: "There is no such folder", local_only: "Folders can be changed from this computer only", close: "Close",
     fresh: "New pictures: {n}", copyParams: "Copy parameters",
+    more: "More", ctxWf: "Workflow", ctxCopy: "Copy", ctxOrg: "Organize", cpImage: "Copy picture", cpParams: "Copy parameters",
+    cpPath: "Copy file path", cpPaths: "Copy file paths", ratingDots: "Rating", noRating: "No rating", tagsDots: "Tags…", moveDots: "Move…",
+    civDots: "Publish to Civitai…", ctxPics: "{n} {pics}", copiedImg: "The picture is copied", copiedPaths: "Paths copied: {n}",
+    copyImgOne: "The browser copies one picture at a time", copyImgUnsafe: "The browser copies pictures only on this computer (or over HTTPS)",
+    pathsLocal: "File paths — from this computer only",
     copied: "Copied", addFolderH: "Add a folder", addThis: "Add this folder", upFolder: "Up", homeFolder: "Home", outputFolder: "ComfyUI output",
     inGallery: "in the gallery", noSubfolders: "No subfolders", noAccess: "No access to this folder", insideRoot: "already in the gallery: inside «{v}»",
     inside_root: "This folder is inside a gallery folder", holds_root: "This folder holds a gallery folder",
@@ -25,6 +30,11 @@ const STR = {
     hintZoom: "drag — move | double click — fit / 100%", gone: "The file is gone",
     rate: "Rating", tags: "Tags", move: "Move", del: "Delete", compare: "Compare", addTag: "+ tag", tagPh: "tag name, Enter",
     toWfImage: "Picture to workflow", toWfParams: "Parameters to workflow", openWf: "Open workflow",
+    again: "Again", againTitle: "Generate again", againTip: "Put the generation of the picture in the ComfyUI queue again (R)",
+    againSeed: "Seed", againNew: "new", againSame: "the same", againNewTip: "New random seeds: variations of the picture",
+    againSameTip: "The seeds of the picture: the same picture again", againCount: "Times", againJobs: "Jobs in the queue: {n}",
+    againGo: "Queue", againQueued: "Queued in ComfyUI: {n}", againNone: "The picture has no ComfyUI data to run again",
+    againSkipped: "Skipped without ComfyUI data: {n}", againFailed: "ComfyUI did not take the job",
     sentWf: "Sent to ComfyUI", no_comfy: "ComfyUI is not open in any browser tab", no_workflow: "The file has no workflow",
     network_files: "Deleting and moving files from another computer is off (Settings → Rigstools → PicoTeka)",
     no_send2trash: "The send2trash package is missing: pip install send2trash", not_root: "Not a gallery folder",
@@ -78,7 +88,7 @@ const STR = {
     nsfw1: "safe for work, nothing explicit", nsfw2: "revealing clothing, violence or light gore",
     nsfw4: "adult themes and situations, partial nudity, graphic violence or death",
     nsfw8: "graphic nudity, adult objects or settings", nsfw16: "overtly sexual or disturbing graphic content", nsfw32: "blocked by Civitai",
-    civ: "To Civitai", civTitle: "Post to Civitai", civLocal: "Posting to Civitai works from this computer only",
+    civ: "Publish to Civitai", civTitle: "Post to Civitai", civLocal: "Posting to Civitai works from this computer only",
     civTitlePh: "Title (optional)", civDetailPh: "Description (optional)", civPublish: "Publish the post now",
     civPublishTip: "Off: the post is created as a draft — look it over on Civitai and publish it there",
     civKeepWf: "Keep the workflow data in the file",
@@ -108,12 +118,17 @@ const STR = {
     sort_date: "Сначала новые", sort_date_asc: "Сначала старые", sort_name: "По имени", sort_rating: "По рейтингу",
     indexed: "Индекс: {n} {pics}", scanning: "Сканирование: {root}", scanDone: "Индекс актуален", scanError: "Ошибка сканирования",
     unreadable: "Не прочитано файлов: {n}", rootMissing: "Папка не найдена: {root}", github: "Rigstools на GitHub", badFile: "не картинка или файл повреждён",
-    shown: "Показано {n} из {total}",
+    shown: "Показано {n} из {total}", ghInvite: "Нашли ошибку или ищете обновления?", selCount: "Выделено {n}",
     empty: "Нет картинок под эти фильтры", nothing: "Выберите картинку", noParams: "В файле нет данных генерации",
     rebuilt: "Параметры восстановлены из промпта ComfyUI", missing: "нет в файле",
     allFolders: "Все папки", foldersTitle: "Папки галереи", pathPh: "Полный путь, например D:\\AI\\outputs", add: "Добавить", remove: "Убрать",
     builtin: "папка output ComfyUI", notFolder: "Такой папки нет", local_only: "Папки можно менять только с этого компьютера", close: "Закрыть",
     fresh: "Новых картинок: {n}", copyParams: "Копировать параметры",
+    more: "Ещё", ctxWf: "Workflow", ctxCopy: "Копировать", ctxOrg: "Организовать", cpImage: "Копировать картинку", cpParams: "Копировать параметры",
+    cpPath: "Копировать путь к файлу", cpPaths: "Копировать пути к файлам", ratingDots: "Рейтинг", noRating: "Без рейтинга", tagsDots: "Теги…", moveDots: "Переместить…",
+    civDots: "Опубликовать на Civitai…", ctxPics: "{n} {pics}", copiedImg: "Картинка скопирована", copiedPaths: "Скопировано путей: {n}",
+    copyImgOne: "Браузер копирует в буфер только одну картинку", copyImgUnsafe: "Браузер копирует картинки только на этом компьютере (или по HTTPS)",
+    pathsLocal: "Пути к файлам — только с этого компьютера",
     copied: "Скопировано", addFolderH: "Добавить папку", addThis: "Добавить эту папку", upFolder: "Вверх", homeFolder: "Домашняя папка",
     outputFolder: "output ComfyUI", inGallery: "уже в галерее", noSubfolders: "Подпапок нет", noAccess: "Нет доступа к этой папке",
     insideRoot: "уже в галерее: внутри «{v}»", inside_root: "Эта папка внутри папки галереи", holds_root: "Эта папка содержит папку галереи",
@@ -124,6 +139,11 @@ const STR = {
     hintZoom: "перетаскивание — сдвиг | двойной клик — вписать / 100%", gone: "Файла больше нет",
     rate: "Рейтинг", tags: "Теги", move: "Переместить", del: "Удалить", compare: "Сравнить", addTag: "+ тег", tagPh: "имя тега, Enter",
     toWfImage: "Картинку в workflow", toWfParams: "Параметры в workflow", openWf: "Открыть workflow",
+    again: "Ещё раз", againTitle: "Сгенерировать ещё раз", againTip: "Снова поставить генерацию картинки в очередь ComfyUI (R)",
+    againSeed: "Seed", againNew: "новый", againSame: "тот же", againNewTip: "Новые случайные seed: вариации картинки",
+    againSameTip: "Seed картинки: та же картинка ещё раз", againCount: "Сколько раз", againJobs: "Заданий в очередь: {n}",
+    againGo: "В очередь", againQueued: "Поставлено в очередь ComfyUI: {n}", againNone: "В картинке нет данных ComfyUI для повтора",
+    againSkipped: "Пропущено без данных ComfyUI: {n}", againFailed: "ComfyUI не принял задание",
     sentWf: "Отправлено в ComfyUI", no_comfy: "ComfyUI не открыт ни в одной вкладке браузера", no_workflow: "В файле нет workflow",
     network_files: "Удаление и перемещение файлов с другого компьютера выключено (Настройки → Rigstools → PicoTeka)",
     no_send2trash: "Нет пакета send2trash: pip install send2trash", not_root: "Это не папка галереи",
@@ -177,7 +197,7 @@ const STR = {
     nsfw1: "безопасно для всех, ничего откровенного", nsfw2: "откровенная одежда, насилие или немного крови",
     nsfw4: "взрослые темы и ситуации, частичная нагота, жестокость или смерть",
     nsfw8: "явная нагота, предметы или обстановка для взрослых", nsfw16: "откровенно сексуальное или шокирующее содержание", nsfw32: "заблокировано Civitai",
-    civ: "На Civitai", civTitle: "Публикация на Civitai", civLocal: "Публикация на Civitai — только с этого компьютера",
+    civ: "Опубликовать на Civitai", civTitle: "Публикация на Civitai", civLocal: "Публикация на Civitai — только с этого компьютера",
     civTitlePh: "Заголовок (необязательно)", civDetailPh: "Описание (необязательно)", civPublish: "Опубликовать пост сразу",
     civPublishTip: "Выключено: пост создаётся черновиком — проверьте его на Civitai и опубликуйте там",
     civKeepWf: "Оставить данные workflow в файле",
@@ -229,6 +249,8 @@ const ICONS = {
   copy: `<rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />`,
   check: `<path d="M20 6 9 17l-5-5" />`,
   close: `<path d="M18 6 6 18" /> <path d="m6 6 12 12" />`,
+  more: `<circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" />`,
+  repeat: `<path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" />`,
   workflow: `<rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" />`,
   calendar: `<path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" />`,
   search: `<circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" />`,
@@ -672,6 +694,11 @@ function thumb(it) {
   if (S.sel.has(it.id)) cell.classList.add("sel");
   if (S.cur === it.id) cell.classList.add("cur");
   cell.onclick = (e) => pick(it.id, e);
+  cell.oncontextmenu = (e) => {
+    e.preventDefault();
+    if (!S.sel.has(it.id) && !(S.cur === it.id && !S.sel.size)) pick(it.id);
+    picMenu(S.sel.size ? [...S.sel] : [it.id], { x: e.clientX, y: e.clientY });
+  };
   cell.ondblclick = () => openViewer(it.id);
   wireCivMark(cell, it);
   return cell;
@@ -696,7 +723,7 @@ async function loadMore() {
   const grid = $("grid");
   for (const it of r.items) grid.append(thumb(it));
   if (!S.items.length) grid.replaceChildren(el("div", "empty", t("empty")));
-  $("st-shown").textContent = t("shown", { n: num(S.items.length), total: num(S.total) });
+  shownLine();
   if (!S.cur && S.items.length && !S.cleared) { pick(S.items[0].id); S.picked = false; }
   // keep loading while the sentinel is still on screen
   requestAnimationFrame(() => { if (!S.done && $("sentinel").getBoundingClientRect().top < innerHeight + 400) loadMore(); });
@@ -820,7 +847,7 @@ function apply(items, total, force = false) {
     const i = shown.findIndex((x) => x.id === viewed);
     if (i < 0) closeViewer(); else { V.i = i; $("v-pos").textContent = t("of", { i: num(V.i + 1), n: num(S.total) }); }
   }
-  $("st-shown").textContent = t("shown", { n: num(S.items.length), total: num(S.total) });
+  shownLine();
   for (const id of fresh) if (!hold.has(id)) S.unseen.add(id);
   markSeen();
 }
@@ -878,12 +905,26 @@ function onGridScroll() {
 
 /** Nothing picked: Esc in the grid or a click on its empty space. The card asks to pick a picture; at the very top new
     pictures then go in at once (see sync). */
+/** Under the middle of the grid: how many pictures are shown, and how many are selected (one picked picture counts as
+    one; a group's number is blue, as the frame of the selected thumbnails). */
+function shownLine() {
+  const n = S.sel.size || (S.picked && S.cur != null ? 1 : 0);
+  $("st-shown").innerHTML = `${esc(t("shown", { n: num(S.items.length), total: num(S.total) }))}${SEP}`
+    + `<span class="${n > 1 ? "on" : ""}">${esc(t("selCount", { n: num(n) }))}</span>`;
+}
+/** The line stands under the middle of the grid, whatever the widths of the side panels. */
+function placeShown() {
+  const m = $("main").getBoundingClientRect(), b = document.querySelector(".status").getBoundingClientRect();
+  $("st-shown").style.left = (m.left + m.width / 2 - b.left) + "px";
+}
+
 function unpick() {
   if (S.cur == null && !S.sel.size) return;
   S.cur = null; S.sel.clear(); S.picked = false; S.cleared = true;
   for (const d of $("grid").querySelectorAll(".cell.cur, .cell.sel")) d.classList.remove("cur", "sel");
   $("b-compare").disabled = true;
   cmpButton();
+  shownLine();
   showCard(null);
   if (S.held.size && atFreeTop()) sync(0, true);
 }
@@ -912,6 +953,7 @@ function pick(id, e) {
   $("b-compare").disabled = S.sel.size !== 2;
   cmpButton();
   for (const d of $("grid").children) { d.classList.toggle("cur", +d.dataset.id === id); d.classList.toggle("sel", S.sel.has(+d.dataset.id)); }
+  shownLine();
   showCard(S.items.find((x) => x.id === id));
 }
 
@@ -938,12 +980,19 @@ function infoHtml(it) {
       <div class="row" style="grid-template-columns:2fr 1fr">${f("model", it.model)}${f("size", it.gen_width ? `${it.gen_width}×${it.gen_height}` : null)}</div>
       <div class="t lor"><label>${dot(it.loras?.length ? 1 : null)}lora</label>${loras}</div></div>
       ${it.rebuilt ? `<div class="note">${t("rebuilt")}</div>` : ""}` : `<div class="note">${t("noParams")}</div>`}</div>
-    <div class="acts"><button class="btn pri" data-act="image">${icl("send", t("toWfImage"))}</button>
-      <button class="btn pri" data-act="params" ${it.has_params ? "" : "disabled"}>${icl("send", t("toWfParams"))}</button>
-      <button class="btn" data-act="workflow" ${it.has_workflow ? "" : "disabled"}>${icl("workflow", t("openWf"))}</button>
-      <button class="btn" data-act="copy" ${it.has_params ? "" : "disabled"}>${icl("copy", t("copyParams"))}</button>
-      <button class="btn meta${CIV.enabled ? "" : " wide"}" data-act="meta">${icl("info", t("fileData"))}</button>
-      ${CIV.enabled ? `<button class="btn civ" data-act="civitai" ${CIV.local ? "" : `disabled title="${esc(t("civLocal"))}"`}>${icl("upload", t("civ"))}</button>` : ""}</div>`;
+    <div class="acts">${cardButtons(it)}</div>`;
+}
+/** The buttons of the card: the main ones; the rest is in the menu of the picture (More, a right click). The last
+    button takes the whole row when they are odd. */
+function cardButtons(it) {
+  const b = [`<button class="btn pri" data-act="image">${icl("send", t("toWfImage"))}</button>`,
+    `<button class="btn pri" data-act="params" ${it.has_params ? "" : "disabled"}>${icl("send", t("toWfParams"))}</button>`,
+    `<button class="btn" data-act="workflow" ${it.has_workflow ? "" : "disabled"}>${icl("workflow", t("openWf"))}</button>`];
+  if (AGAIN_ON) b.push(`<button class="btn again" data-act="again" ${it.has_workflow ? `title="${esc(t("againTip"))}"` : `disabled title="${esc(t("againNone"))}"`}>${icl("repeat", t("again"))}</button>`);
+  if (CIV.enabled) b.push(`<button class="btn civ" data-act="civitai" ${CIV.local ? "" : `disabled title="${esc(t("civLocal"))}"`}>${icl("upload", t("civ"))}</button>`);
+  b.push(`<button class="btn" data-act="more">${icl("more", t("more"))}</button>`);
+  if (b.length % 2) b[b.length - 1] = b[b.length - 1].replace('class="btn"', 'class="btn wide"');
+  return b.join("");
 }
 // rating stars as the icon of the Rating button: filled when given, an outline when not (the thumbnails keep font stars)
 const starRow = (r, cls = "") => [1, 2, 3, 4, 5].map((i) => `<span data-r="${i}" class="sv ${i <= r ? "on" : "off"} ${cls}">${ic("star")}</span>`).join("");
@@ -959,21 +1008,18 @@ function wireInfo(box, it) {
     if (x) editTags([it.id], [], [x.closest(".tag").dataset.tag]);
     else if (e.target.closest(".addtag")) tagPicker(e.target.closest(".addtag"), [it.id]);
   };
-  box.querySelector('[data-act="copy"]').onclick = async (e) => {
-    const btn = e.currentTarget;
-    let m;
-    try { m = await readMeta(it.id); } catch (err) { toast(`${t("metaFailed")}: ${err.message}`, true); return; }
-    try { await navigator.clipboard.writeText(m.parameters || ""); btn.innerHTML = icl("check", t("copied")); } catch { toast(t("copyFailed"), true); }
-  };
+  const more = box.querySelector('[data-act="more"]');
+  more.onclick = () => picMenu([it.id], { anchor: more });
   for (const b of box.querySelectorAll("[data-copy]")) b.onclick = async (e) => {
     e.stopPropagation();
     try { await navigator.clipboard.writeText(it[b.dataset.copy] || ""); toast(t("copied")); b.innerHTML = ic("check"); setTimeout(() => (b.innerHTML = ic("copy")), 1200); }
     catch { toast(t("copyFailed"), true); }
   };
-  box.querySelector('[data-act="meta"]').onclick = () => openMeta(it);
   for (const kind of ["image", "params", "workflow"]) box.querySelector(`[data-act="${kind}"]`).onclick = () => sendToComfy(it.id, kind);
   const civ = box.querySelector('[data-act="civitai"]');
   if (civ) civ.onclick = () => civitaiDialog([it.id]);
+  const again = box.querySelector('[data-act="again"]');
+  if (again) again.onclick = () => againPicker(again, [it.id]);
 }
 
 /** After a change to pictures: their cells, the card and the open viewer show it. */
@@ -1002,6 +1048,8 @@ function showCard(it) {
 
 // ---- editing: rating, tags, deleting, moving, sending to ComfyUI ---------------------------------------------------
 const picsWord = (n) => LANG === "ru" ? plural(n, [t("pics1"), t("pics2"), t("pics5")]) : (n === 1 ? t("pics1") : t("pics2"));
+/** The cell of the current picture (T, R open their lists at it), else the grid. */
+const curCell = () => document.querySelector(`.cell[data-id="${S.cur}"]`) || $("grid");
 const targets = () => (S.sel.size ? [...S.sel] : S.cur != null ? [S.cur] : []);
 const post = async (path, body) => {
   const r = await fetch(`${API}/${path}`, { method: "POST", body: JSON.stringify(body) });
@@ -1037,7 +1085,9 @@ async function editTags(ids, add, remove) {
     selected), "–" — on some of them; a click puts the tag on (on all) or takes it off, the list stays open, so several
     can be ticked; what is typed and is not a tag yet makes a new one (the last line, or Enter). */
 let TAGPICK = null;
-async function tagPicker(anchor, ids) {
+/** opts: side — beside the anchor (a row of the menu of a picture), not under it; keep — that menu: a click in it does
+    not close the list; onClose — Esc or a click away closes the menu too. */
+async function tagPicker(anchor, ids, opts = {}) {
   if (!ids.length) return;
   if (TAGPICK) { const again = TAGPICK.anchor === anchor; TAGPICK.close(); if (again) return; }
   S.allTags = await get("tags");
@@ -1059,6 +1109,13 @@ async function tagPicker(anchor, ids) {
   };
   const place = () => {
     const r = anchor.getBoundingClientRect(), below = innerHeight - r.bottom - 12;
+    if (opts.side) {
+      const w = Math.max(260, menu.offsetWidth);
+      menu.style.maxHeight = Math.min(360, innerHeight - 16) + "px";
+      menu.style.left = (r.right + w + 4 < innerWidth ? r.right + 2 : Math.max(8, r.left - w - 2)) + "px";
+      menu.style.top = Math.max(8, Math.min(r.top - 4, innerHeight - 8 - parseFloat(menu.style.maxHeight))) + "px";
+      return;
+    }
     menu.style.maxHeight = Math.max(160, Math.min(360, below > 220 ? below : r.top - 12)) + "px";
     menu.style.left = Math.max(8, Math.min(r.left, innerWidth - 268)) + "px";
     menu.style.top = (below > 220 ? r.bottom + 4 : Math.max(8, r.top - 4 - parseFloat(menu.style.maxHeight))) + "px";
@@ -1072,19 +1129,22 @@ async function tagPicker(anchor, ids) {
   find.oninput = fill;
   find.onkeydown = (e) => {
     e.stopPropagation();
-    if (e.key === "Escape") return close();
+    if (e.key === "Escape") return close(true);
     if (e.key !== "Enter") return;
     const q = find.value.trim(), hit = S.allTags.find(([n]) => n.toLowerCase() === q.toLowerCase());
     if (hit) { toggle(hit[0]); find.select(); } else create();
   };
-  const away = (e) => { if (!menu.contains(e.target) && !anchor.contains(e.target)) close(); };
-  const esc_ = (e) => { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); close(); } };
-  function close() {
+  const away = (e) => { if (!menu.contains(e.target) && !anchor.contains(e.target) && !opts.keep?.contains(e.target)) close(true); };
+  const esc_ = (e) => { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); close(true); } };
+  // all: Esc or a click away — the menu the list belongs to goes too; another row of that menu closes only the list
+  function close(all = false) {
+    if (TAGPICK?.el !== menu) return;
     menu.remove(); TAGPICK = null;
     document.removeEventListener("pointerdown", away, true); removeEventListener("keydown", esc_, true);
+    if (all) opts.onClose?.();
   }
   document.addEventListener("pointerdown", away, true); addEventListener("keydown", esc_, true);
-  TAGPICK = { anchor, close };
+  TAGPICK = { anchor, close, el: menu };
   place(); fill(); find.focus();
 }
 
@@ -1119,7 +1179,7 @@ function removeItems(ids) {
   S.items = S.items.filter((x) => !ids.includes(x.id));
   S.total -= ids.length;
   for (const id of ids) { $("grid").querySelector(`.cell[data-id="${id}"]`)?.remove(); S.sel.delete(id); }
-  $("st-shown").textContent = t("shown", { n: num(S.items.length), total: num(S.total) });
+  shownLine();
   const next = S.items[Math.min(i, S.items.length - 1)];
   if (V.open) { if (next) { V.i = S.items.indexOf(next); showInViewer(false); } else closeViewer(); }
   if (next) pick(next.id); else showCard(null);
@@ -1196,6 +1256,194 @@ async function manageTags() {
   dialog(t("tagsManage"), body);
 }
 
+// ---- the menu of a picture: a right click on a thumbnail or in the viewer, More in the card -------------------------
+/** All the actions on the picture or on the selected ones, grouped, with their keys. A right click on a picture that
+    is not selected picks it (as in Explorer); on one of the selected — the menu is for all of them. Actions for one
+    picture only stay in the menu, inactive, for a group. */
+let PICMENU = null;
+function picMenu(ids, at) {
+  PICMENU?.close();
+  if (!ids.length) return;
+  const one = ids.length === 1, it = one ? S.items.find((x) => x.id === ids[0]) : null;
+  const items = [
+    { g: "ctxWf" },
+    { ic: "image", l: "toWfImage", c: "c3", on: one, run: () => sendToComfy(ids[0], "image") },
+    { ic: "sliders", l: "toWfParams", c: "c3", on: one && !!it?.has_params, run: () => sendToComfy(ids[0], "params") },
+    { ic: "workflow", l: "openWf", on: one && !!it?.has_workflow, run: () => sendToComfy(ids[0], "workflow") },
+    { g: "ctxCopy" },
+    { ic: "copy", l: "cpImage", k: "Ctrl+C", on: one, tip: one ? "" : "copyImgOne", run: () => copyImage(ids[0]) },
+    { ic: "copy", l: "cpParams", on: one && !!it?.has_params, run: () => copyParams(ids[0]) },
+    { ic: "copy", l: one ? "cpPath" : "cpPaths", run: () => copyPaths(ids) },
+    { g: "ctxOrg" },
+    { ic: "star", l: "ratingDots", c: "c2", sub: "rating" },
+    { ic: "hash", l: "tagsDots", sub: "tags" },
+    { ic: "move", l: "moveDots", k: "M", run: () => moveDialog(ids) },
+    { sep: 1 },
+    ...(CIV.enabled ? [{ ic: "upload", l: "civDots", c: "c3", on: CIV.local, run: () => civitaiDialog(ids) }] : []),
+    { ic: "info", l: "fileData", c: "c4", on: one, run: () => it && openMeta(it) },
+    { sep: 1 },
+    { ic: "trash", l: "del", k: "Delete", c: "dang", run: (row, e) => deleteDialog(ids, e?.shiftKey) },
+  ];
+  const menu = el("div", "dd-menu pic-menu");
+  menu.innerHTML = (one ? "" : `<div class="pm-t">${esc(t("ctxPics", { n: num(ids.length), pics: picsWord(ids.length) }))}</div>`)
+    + items.map((x, i) => x.g ? `<div class="pm-g">${esc(t(x.g))}</div>` : x.sep ? '<div class="pm-sep"></div>'
+      : `<div class="pm-i ${x.c || ""}${x.on === false ? " off" : ""}" data-i="${i}"${x.tip ? ` title="${esc(t(x.tip))}"` : ""}>${ic(x.ic)}`
+        + `<span>${esc(t(x.l))}</span>${x.sub ? `<span class="pm-k">${ic("chevright")}</span>` : x.k ? `<span class="pm-k">${esc(x.k)}</span>` : ""}</div>`).join("");
+  document.body.append(menu);
+  // where: at the pointer, or under / over a button; kept inside the window
+  const r = at.anchor ? at.anchor.getBoundingClientRect() : { left: at.x, right: at.x, top: at.y, bottom: at.y };
+  const w = menu.offsetWidth, h = menu.offsetHeight;
+  menu.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + "px";
+  menu.style.top = (innerHeight - r.bottom - 8 > h ? r.bottom + (at.anchor ? 4 : 0) : Math.max(8, (at.anchor ? r.top - 4 : innerHeight - 8) - h)) + "px";
+  let sub = null, subRow = null;
+  const closeSub = () => { sub?.remove(); sub = null; subRow?.classList.remove("hi"); subRow = null; };
+  // Tags: the list of the tags (search, ticks, a new tag) opens beside the row and stays with the menu
+  const openTags = (row) => {
+    if (subRow === row) return;
+    closeSub(); subRow = row; row.classList.add("hi");
+    tagPicker(row, ids, { side: true, keep: menu, onClose: close });
+    sub = { remove: () => TAGPICK?.close(), contains: (n) => !!TAGPICK?.el.contains(n) };
+  };
+  const openRating = (row) => {
+    if (subRow === row) return;
+    closeSub(); subRow = row;
+    row.classList.add("hi");
+    sub = el("div", "dd-menu pic-menu pm-sub");
+    const cur = one ? it?.rating || 0 : -1;
+    sub.innerHTML = [5, 4, 3, 2, 1].map((n) => `<div class="pm-i${cur === n ? " on" : ""}" data-r="${n}"><span class="pm-stars">${"★".repeat(n)}<i>${"★".repeat(5 - n)}</i></span><span class="pm-k">${n}</span></div>`).join("")
+      + `<div class="pm-sep"></div><div class="pm-i${cur === 0 ? " on" : ""}" data-r="0"><span>${esc(t("noRating"))}</span><span class="pm-k">0</span></div>`;
+    document.body.append(sub);
+    const rr = row.getBoundingClientRect(), sw = sub.offsetWidth, sh = sub.offsetHeight;
+    sub.style.left = (rr.right + sw + 4 < innerWidth ? rr.right + 2 : rr.left - sw - 2) + "px";
+    sub.style.top = Math.max(8, Math.min(rr.top - 4, innerHeight - sh - 8)) + "px";
+    sub.onclick = (e) => { const x = e.target.closest("[data-r]"); if (x) { close(); setRating(ids, +x.dataset.r); } };
+  };
+  menu.onpointerover = (e) => {
+    const row = e.target.closest(".pm-i");
+    if (!row) return;
+    const x = items[+row.dataset.i];
+    if (x?.sub === "rating") openRating(row); else if (x?.sub === "tags") openTags(row); else if (sub) closeSub();
+  };
+  menu.onclick = (e) => {
+    const row = e.target.closest(".pm-i");
+    if (!row || row.classList.contains("off")) return;
+    const x = items[+row.dataset.i];
+    if (x.sub) return x.sub === "tags" ? openTags(row) : openRating(row);
+    const anchor = at.anchor || row;
+    close();
+    x.run(anchor, e);
+  };
+  const away = (e) => { if (!menu.contains(e.target) && !sub?.contains(e.target)) close(); };
+  const keys = (e) => { if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); close(); } };
+  function close() {
+    closeSub(); menu.remove(); PICMENU = null;
+    document.removeEventListener("pointerdown", away, true); removeEventListener("keydown", keys, true);
+    removeEventListener("blur", close); removeEventListener("resize", close);
+  }
+  setTimeout(() => { document.addEventListener("pointerdown", away, true); addEventListener("keydown", keys, true); addEventListener("blur", close); addEventListener("resize", close); });
+  PICMENU = { close };
+}
+/** The picture itself to the clipboard (as PNG: the browser takes only PNG and only one picture; the data of the file
+    — prompt, workflow — does not go with it). */
+async function copyImage(id) {
+  if (!navigator.clipboard?.write || !window.ClipboardItem) return toast(t("copyImgUnsafe"), true);
+  const png = (async () => {
+    const b = await (await fetch(`${API}/file/${id}`)).blob();
+    if (b.type === "image/png") return b;
+    const bmp = await createImageBitmap(b), c = document.createElement("canvas");
+    c.width = bmp.width; c.height = bmp.height; c.getContext("2d").drawImage(bmp, 0, 0);
+    return new Promise((res) => c.toBlob(res, "image/png"));
+  })();
+  try { await navigator.clipboard.write([new ClipboardItem({ "image/png": png })]); toast(t("copiedImg")); }
+  catch { toast(t("copyFailed"), true); }
+}
+async function copyParams(id) {
+  let m;
+  try { m = await readMeta(id); } catch (err) { return toast(`${t("metaFailed")}: ${err.message}`, true); }
+  try { await navigator.clipboard.writeText(m.parameters || ""); toast(t("copied")); } catch { toast(t("copyFailed"), true); }
+}
+/** The paths of the files, one a line (the server tells them to this computer only: the paths on the disk stay off
+    the network). */
+async function copyPaths(ids) {
+  let r;
+  try { r = await post("paths", { ids }); } catch (e) { return toast(e.message === "local_only" ? t("pathsLocal") : t("copyFailed"), true); }
+  try { await navigator.clipboard.writeText(r.paths.join("\n")); toast(r.paths.length > 1 ? t("copiedPaths", { n: num(r.paths.length) }) : t("copied")); }
+  catch { toast(t("copyFailed"), true); }
+}
+
+/** "Again": the generation of the pictures goes to the ComfyUI queue once more — with new seeds (variations) or the
+    same, 1, 2, 4 or 8 times; the open workflow is not touched. A small menu at the button (R); Enter queues. The server
+    reads the prompt of each picture and changes its seeds; the page posts the jobs to ComfyUI itself, as Queue does,
+    with the workflow for the data of the new pictures. They show in the gallery as any new picture. */
+// Off for now (Ivan, 29.11.2026): it runs the graph unseen, outside the editor. The code stays; true brings back the
+// buttons in the card, on the top bar and in the viewer and the R key (the server route answers only when on, too).
+const AGAIN_ON = false;
+let AGAINPICK = null;
+const AGAIN_CID = "picoteka-" + Math.random().toString(36).slice(2);
+function againPicker(anchor, ids) {
+  if (!AGAIN_ON || !ids.length) return;
+  ids = ids.filter((id) => S.items.find((x) => x.id === id)?.has_workflow !== 0);
+  if (AGAINPICK) { const same = AGAINPICK.anchor === anchor; AGAINPICK.close(); if (same) return; }
+  if (!ids.length) return toast(t("againNone"), true);
+  let seed = store.get("againSeed", "new"), count = store.get("againCount", 1);
+  const menu = el("div", "dd-menu civ-menu again-menu");
+  const draw = () => {
+    menu.innerHTML = `<div class="ag-h">${esc(t("againTitle"))}${ids.length > 1 ? ` <span class="muted">${esc(num(ids.length) + " " + picsWord(ids.length))}</span>` : ""}</div>
+      <div class="ag-r"><span class="ag-l">${esc(t("againSeed"))}</span><div class="seg">${[["new", "againNew"], ["same", "againSame"]].map(([k, l]) =>
+        `<span data-seed="${k}" class="${seed === k ? "on" : ""}" title="${esc(t(l + "Tip"))}">${esc(t(l))}</span>`).join("")}</div></div>
+      <div class="ag-r"><span class="ag-l">${esc(t("againCount"))}</span><div class="seg">${[1, 2, 4, 8].map((n) =>
+        `<span data-n="${n}" class="${count === n ? "on" : ""}">×${n}</span>`).join("")}</div></div>
+      <div class="ag-f"><span class="muted">${esc(t("againJobs", { n: num(ids.length * count) }))}</span>
+        <button class="btn pri" data-go="1">${icl("repeat", t("againGo"))}</button></div>`;
+  };
+  menu.onclick = (e) => {
+    const sd = e.target.closest("[data-seed]"), n = e.target.closest("[data-n]");
+    if (sd) { seed = sd.dataset.seed; store.set("againSeed", seed); draw(); }
+    else if (n) { count = +n.dataset.n; store.set("againCount", count); draw(); }
+    else if (e.target.closest("[data-go]")) { close(); againRun(ids, seed, count); }
+  };
+  const place = () => {
+    const r = anchor.getBoundingClientRect(), h = menu.offsetHeight;
+    menu.style.left = Math.max(8, Math.min(r.left, innerWidth - menu.offsetWidth - 8)) + "px";
+    menu.style.top = (innerHeight - r.bottom - 12 > h ? r.bottom + 4 : Math.max(8, r.top - 4 - h)) + "px";
+  };
+  const away = (e) => { if (!menu.contains(e.target) && !anchor.contains(e.target)) close(); };
+  const keys = (e) => {
+    if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); close(); }
+    else if (e.key === "Enter") { e.stopPropagation(); e.preventDefault(); close(); againRun(ids, seed, count); }
+  };
+  function close() {
+    menu.remove(); AGAINPICK = null;
+    document.removeEventListener("pointerdown", away, true); removeEventListener("keydown", keys, true);
+  }
+  document.addEventListener("pointerdown", away, true); addEventListener("keydown", keys, true);
+  AGAINPICK = { anchor, close };
+  draw(); document.body.append(menu); place();
+}
+/** The jobs to the ComfyUI queue; what ComfyUI refused — its own words (the first refusal), in a toast. */
+async function againRun(ids, seed, count) {
+  let r;
+  try { r = await post("again", { ids, seed, count }); } catch (e) { return fail(e); }
+  let queued = 0, error = "";
+  for (const j of r.jobs) {
+    try {
+      const res = await fetch("/api/prompt", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: j.prompt, client_id: AGAIN_CID, extra_data: { extra_pnginfo: j.workflow ? { workflow: j.workflow } : {} } }) });
+      const a = await res.json().catch(() => ({}));
+      if (res.ok && !a.error) { queued++; continue; }
+      if (!error) {
+        const ne = Object.values(a.node_errors || {})[0];
+        const ne1 = ne?.errors?.[0];
+        error = `${j.name}: ${ne1 ? `${ne.class_type || ""} — ${ne1.message}${ne1.details ? ` (${ne1.details})` : ""}`
+          : a.error?.message ? a.error.message + (a.error.details ? ` (${a.error.details})` : "") : res.status}`;
+      }
+    } catch (e) { if (!error) error = `${j.name}: ${e.message}`; }
+  }
+  if (queued) toast(t("againQueued", { n: num(queued) }) + (r.skipped.length ? ". " + t("againSkipped", { n: num(r.skipped.length) }) : ""));
+  else if (!error && r.skipped.length) toast(t("againNone"), true);
+  if (error) toast(`${t("againFailed")}: ${error}`, true);
+}
+
 async function sendToComfy(id, kind) {
   try { await post("send", { id, kind }); toast(t("sentWf")); } catch (e) { fail(e); }
 }
@@ -1208,10 +1456,6 @@ const civCheck = async () => { try { Object.assign(CIV, await get("civitai/statu
 async function civApply() {
   const was = CIV.enabled;
   await civCheck();
-  for (const id of ["b-civ", "v-civ"]) {
-    $(id).style.display = CIV.enabled ? "" : "none";
-    $(id).disabled = !CIV.local; if (!CIV.local) $(id).title = t("civLocal");
-  }
   if (was !== CIV.enabled && S.cur != null) showCard(S.items.find((x) => x.id === S.cur));
   fitTopBar();
 }
@@ -1901,9 +2145,9 @@ function fitViewerBar() {
 }
 
 /** The top bar of the gallery on a narrow window: the same way, the names go (icon + tooltip stay), the least needed
-    first — the "Size" label, Civitai and Move, Tags and Rating, Delete and Rescan, then Compare (its count stays as
-    a small number at the icon), last the size slider (the % list and − / + stay). */
-const T_SHRINK = 6;
+    first — the "Size" label, Rescan, then Compare (its count stays as a small number at the icon), last the size
+    slider (the % list and − / + stay). */
+const T_SHRINK = 4;
 function fitTopBar() {
   const bar = document.querySelector(".top");
   for (let k = 1; k <= T_SHRINK; k++) bar.classList.remove("tshrink" + k);
@@ -1951,6 +2195,12 @@ function initViewer() {
   $("v-info").onclick = () => { V.panel = !V.panel; store.set("viewerPanel", V.panel); $("v-panel").hidden = !V.panel; $("v-info").classList.toggle("pri", V.panel);
     requestAnimationFrame(() => (V.fit ? fitView() : place())); };
   const stage = $("v-stage");
+  stage.addEventListener("contextmenu", (e) => {
+    if (!e.target.closest("#v-img")) return;
+    e.preventDefault();
+    const id = S.items[V.i]?.id;
+    if (id != null) picMenu([id], { x: e.clientX, y: e.clientY });
+  });
   // the top and bottom bars, the arrows and the minimap lie over the picture: what happens on them is not for the picture
   const onCtl = (e) => !!e.target.closest(".v-top, .v-bot, .v-nav, .v-mini, .v-zoom, .dd-menu");
   stage.addEventListener("wheel", (e) => {
@@ -2154,8 +2404,12 @@ document.addEventListener("keydown", (e) => {
   const ids0 = V.open ? [S.items[V.i]?.id].filter((x) => x != null) : targets();
   if (/^[0-5]$/.test(e.key) && !e.ctrlKey && !e.metaKey) { if (ids0.length) setRating(ids0, +e.key); e.preventDefault(); return; }
   if (e.key === "Delete") { deleteDialog(ids0, e.shiftKey); e.preventDefault(); return; }
-  if (e.code === "KeyT") { tagPicker(V.open ? $("v-tags") : $("b-tags"), ids0); e.preventDefault(); return; }
+  if (e.code === "KeyT") { tagPicker(V.open ? $("v-rate") : curCell(), ids0); e.preventDefault(); return; }
   if (e.code === "KeyM" && !V.open) { moveDialog(ids0); e.preventDefault(); return; }
+  if (AGAIN_ON && e.code === "KeyR" && !e.ctrlKey && !e.metaKey) { againPicker(V.open ? $("v-rate") : curCell(), ids0); e.preventDefault(); return; }
+  if (e.code === "KeyC" && (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && ids0.length === 1 && !getSelection().toString()) {
+    copyImage(ids0[0]); e.preventDefault(); return;
+  }
   if (e.code === "KeyC" && !V.open && !e.ctrlKey && !e.metaKey) { openCompare(); e.preventDefault(); return; }
   if (V.open) {
     if (e.key === "Escape") closeViewer();
@@ -2320,6 +2574,9 @@ async function init() {
   } catch { /* English */ }
   document.documentElement.lang = LANG;
   $("gh").title = t("github");
+  $("gh").insertAdjacentHTML("afterbegin", `<span>${esc(t("ghInvite"))}</span>`);
+  new ResizeObserver(placeShown).observe($("main"));
+  addEventListener("resize", placeShown);
   startMark(); startPixels();
   document.title = t("title");
   for (const e of document.querySelectorAll("[data-t]")) e.textContent = t(e.dataset.t);
@@ -2346,7 +2603,7 @@ async function init() {
   }
   $("rating-clear").onclick = () => { S.rating = 0; reload(); };
   $("date-clear").onclick = () => { S.from = S.to = ""; $("from").value = $("to").value = ""; for (const b of document.querySelectorAll(".date")) b.classList.add("blank"); reload(); };
-  $("rescan").onclick = async () => { lastAuto = Date.now(); await fetch(`${API}/scan`, { method: "POST" }); poll(); };
+  $("rescan").onclick = async () => { lastAuto = Date.now(); await fetch(`${API}/scan`, { method: "POST", body: JSON.stringify({ report: true }) }); poll(); };
   // back to the tab after a while: scan now, not at the next tick
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") civApply(); });
   document.addEventListener("visibilitychange", () => {
@@ -2357,28 +2614,24 @@ async function init() {
   // a click on the empty space of the grid (not on a picture or the note): nothing picked
   $("main").addEventListener("click", (e) => { if (!e.target.closest(".cell, .fresh")) unpick(); });
   $("main").addEventListener("scroll", () => { if (S.unseen.size || S.held.size) requestAnimationFrame(onGridScroll); }, { passive: true });
-  for (const [id, key, fn] of [["b-rate", "rate", () => rateDialog(targets())], ["b-tags", "tags", () => tagPicker($("b-tags"), targets())],
-    ["b-move", "move", () => moveDialog(targets())], ["b-del", "del", (e) => deleteDialog(targets(), e?.shiftKey)],
-    ["b-civ", "civ", () => civitaiDialog(S.sel.size ? [...S.sel] : targets())],
-    ["b-compare", "compare", openCompare]]) {
-    $(id).innerHTML = icl({ rate: "star", tags: "hash", move: "move", del: "trash", civ: "upload", compare: "swap" }[key], t(key));
+  // the actions on pictures are in their menu (a right click, More in the card) and on the keys; the bar keeps
+  // Compare and Rescan
+  for (const [id, key, fn] of [["b-compare", "compare", openCompare]]) {
+    $(id).innerHTML = icl({ rate: "star", tags: "hash", move: "move", del: "trash", again: "repeat", civ: "upload", compare: "swap" }[key], t(key));
     $(id).onclick = fn;
-    $(id).title = t(key);
+    $(id).title = t(key === "again" ? "againTip" : key);
   }
   new ResizeObserver(fitTopBar).observe(document.querySelector(".top"));
   new MutationObserver(fitTopBar).observe($("b-compare"), { childList: true });   // "Compare (3)" grows
   new ResizeObserver(fitCompareBar).observe(document.querySelector(".c-top"));
   $("b-compare").disabled = true;
   $("v-rate").onclick = (e) => { const it = S.items[V.i]; const r = starOf(e); if (it && r) setRating([it.id], r === it.rating ? 0 : r); };
-  $("v-tags").innerHTML = icl("hash", t("tags")); $("v-tags").onclick = () => tagPicker($("v-tags"), [S.items[V.i]?.id].filter((x) => x != null));
-  $("v-civ").innerHTML = ic("upload"); $("v-civ").title = t("civ"); $("v-civ").onclick = () => civitaiDialog([S.items[V.i]?.id].filter((x) => x != null));
-  $("v-del").innerHTML = ic("trash"); $("v-del").title = t("del"); $("v-del").onclick = (e) => deleteDialog([S.items[V.i]?.id].filter((x) => x != null), e.shiftKey);
   // with names: an arrow; icons only (narrow window): a picture and sliders, so the two buttons differ
   const alt = (name) => ic(name).replace('class="ic"', 'class="ic alt"');
   $("v-img-wf").innerHTML = icl("send", t("toWfImage")) + alt("image"); $("v-img-wf").onclick = () => sendToComfy(S.items[V.i].id, "image");
   $("v-par-wf").innerHTML = icl("send", t("toWfParams")) + alt("sliders"); $("v-par-wf").onclick = () => sendToComfy(S.items[V.i].id, "params");
   // the names in tooltips too: on a narrow window the buttons may show only their icons (see fitViewerBar)
-  for (const [id, k] of [["v-img-wf", "toWfImage"], ["v-par-wf", "toWfParams"], ["v-tags", "tags"], ["v-info", "info"]]) $(id).title = t(k);
+  for (const [id, k] of [["v-img-wf", "toWfImage"], ["v-par-wf", "toWfParams"], ["v-info", "info"]]) $(id).title = t(k);
   new ResizeObserver(fitViewerBar).observe(document.querySelector(".v-top"));
   initCompare();
   initViewer();

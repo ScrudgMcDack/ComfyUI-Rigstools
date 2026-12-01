@@ -41,7 +41,7 @@ prompts, models and parameters — so version 2.0 brings its own: **PicoTeka**.
 - **Manually:** `git clone https://github.com/ScrudgMcDack/ComfyUI-Rigstools` into `ComfyUI/custom_nodes/`.
 
 Restart ComfyUI afterwards. The extra Python packages are `send2trash` (for deleting to the recycle bin in the
-gallery) and `pyoxipng` (lossless compression of bif PNGs before posting to Civitai); ComfyUI-Manager and comfy-cli install them, for a manual install run `pip install -r requirements.txt`.
+gallery) and `pyoxipng` (lossless compression of big PNGs before posting to Civitai); ComfyUI-Manager and comfy-cli install them, for a manual install run `pip install -r requirements.txt`.
 
 ## PicoTeka — the gallery
 PicoTeka is a fast and simple gallery to organise your generations. Open it with its button (four coloured squares)
@@ -66,32 +66,42 @@ ComfyUI keeps working.
   Thumbnails show the format, the rating and the tags; the bigger the thumbnails, the more they show.
 - A click picks a picture, Ctrl + click adds it to the selection or takes it out, Shift + click selects a range.
   `Esc` or a click on the empty space unpicks.
+- A right click on a thumbnail opens the menu of a picture (below). The bottom bar shows, under the middle of the
+  grid, how many pictures are shown and how many are selected.
 
 ### Card
 The picked picture with all its parameters, in the same view as under our loaders, and the buttons: **Picture to
-workflow**, **Parameters to workflow**, **Open workflow**, **Copy parameters**, **File data** (the raw metadata) and
-**To Civitai** (below). Deleting is on the top bar, in the viewer and on the `Delete` key.
+workflow**, **Parameters to workflow**, **Open workflow**, **Publish to Civitai** (below) and “**⋯ More**” — the menu
+of a picture.
+
+### Menu of a picture
+A right click on a thumbnail or on the picture in the viewer, or the “**⋯ More**” button on the card. A right click on
+a picture that is not selected picks it; on one of the selected pictures it opens the menu for the whole group.
+- **Workflow** — picture to workflow, parameters to workflow, open workflow.
+- **Copy** — the picture (Ctrl + C: to the clipboard as PNG, without the generation data, one picture at a time), the
+  parameters, the file path (for a group, the paths, one per line; from this computer only).
+- **Organize** — rating, tags and moving.
+- **Publish to Civitai**, **File data** (the raw metadata), **Delete**.
+
+For a group, the actions that work with one picture only are inactive.
 
 ### Viewer
 Double click opens a picture full screen with zoom (wheel, 100%, fit), a minimap and the parameters panel; ← → page
-through the pictures. The mouse and key hints are behind the **?** sign on the bottom bar.
+through the pictures. The top bar has the rating, **Picture to workflow** and **Parameters to workflow**; a right
+click on the picture opens its menu. The mouse and key hints are behind the **?** sign on the bottom bar.
 
 ![Viewer](docs/gallery_viewer.png)
 
 ### Tags, rating, deleting and moving
 - Tags are set and taken off in a drop-down list with search: it opens with the **+ tag** chip on the card, the
-  **Tags** button in the viewer and on the top bar, and the T key. Several tags can be chosen at once; “–” means the
-  tag is on some of the selected pictures only (the counter says “k of n”). A new tag can be made right from the
-  search.
-- Tags are set and taken off in a drop-down list with search: it opens with the **+ tag** chip on the card, the
-  **Tags** button in the viewer and on the top bar, and the T key. Several tags can be chosen at once; “–” means the
-  tag is on some of the selected pictures only (the counter says “k of n”). A new tag can be made right from the
-  search.
+  **Tags** item in the menu of a picture and the T key. Several tags can be chosen at once; “–” means the tag is on
+  some of the selected pictures only (the counter says “k of n”). A new tag can be made right from the search.
 - Tags get their colours automatically; rename, merge or delete them in **Tags → manage**. Rating is 0–5 stars. Both
   work for several selected pictures at once.
 - Delete sends files to the recycle bin of the system (with the `send2trash` package, installed with the node); tags
   and rating are kept for 30 days, so a file restored from the bin comes back with them. Shift + Delete (or Shift +
-  click on a Delete button) deletes the files permanently, past the bin, after a warning. Move puts files into another gallery folder or a new subfolder.
+  click on **Delete** in the menu of a picture) deletes the files permanently, past the bin, after a warning. Move
+  puts files into another gallery folder or a new subfolder.
 - A file moved or renamed outside the gallery is treated as a new picture.
 
 ### Comparison
@@ -114,9 +124,9 @@ As LoRA Manager does: the gallery sends to the ComfyUI tab you used last.
 When the workflow has several suitable nodes, a list shows them with their group names (hovering a line shows the node
 on the canvas); when it has none, the gallery offers to add one.
 
-### To Civitai
-**To Civitai** (on the card, in the viewer and on the top bar — for the selected pictures) makes one Civitai post of
-the selected pictures, in the order they were selected. One post — one go — takes at most 20 pictures, with a title
+### Publishing to Civitai
+**Publish to Civitai** (on the card and in the menu of a picture — for the selected pictures) makes one Civitai post
+of the selected pictures, in the order they were selected. One post — one go — takes at most 20 pictures, with a title
 and a description.
 - In the form the pictures can be sorted by dragging and taken out (✕); the first picture in order becomes the cover
   of the post. Each thumbnail shows the format the picture will be sent to the site in (see below). A yellow **!**
@@ -168,7 +178,7 @@ and a description.
 | Where | Keys |
 |---|---|
 | Grid | arrows, `Home`, `End` — move · `Enter` — viewer · `Esc` — unpick |
-| Selected pictures | `0`–`5` — rating · `T` — tags · `M` — move · `Delete` — delete to the recycle bin · `Shift` + `Delete` — delete permanently (asks first) · `C` — compare |
+| Selected pictures | `0`–`5` — rating · `T` — tags · `M` — move · `Ctrl` + `C` — copy the picture · `Delete` — delete to the recycle bin · `Shift` + `Delete` — delete permanently (asks first) · `C` — compare |
 | Viewer | ← → — page · `I` — parameters panel · `+` / `−` — zoom · `Ctrl` + `0` — fit · `Esc` — close |
 | Comparison | `+` / `−` — zoom · `Ctrl` + `0` — fit · `Esc` — close |
 
@@ -503,8 +513,8 @@ All settings are in ComfyUI: **Settings → Rigstools**.
 **Civitai**
 - **Look models up on Civitai by their hash** — for the "Civitai resources" block of Save image (see above). Off by
   default.
-- **Allow posting from PicoTeka to Civitai** — off by default. When off: there are no To Civitai buttons, and nothing
-  is sent to Civitai, not even requests to check the API key.
+- **Allow posting from PicoTeka to Civitai** — off by default. When off: there are no Publish to Civitai buttons, and
+  nothing is sent to Civitai, not even requests to check the API key.
 - **API key** — for posting from PicoTeka. Create it at civitai.com: Account settings → API Keys → Add API key, paste
   it into the field and press Enter: the key is checked on Civitai, and the mark before the field shows: **Key
   accepted** (green), **Key rejected** (red), **Key not set** or **Key not checked** (yellow — e.g. no connection, or
@@ -520,7 +530,9 @@ All settings are in ComfyUI: **Settings → Rigstools**.
     value with its source, the LoRA and the warnings;
   - Load image with parameters, Parameters extractor and Metadata extractor: what was read from the file (defaults
     and typed values marked), whether the model was found;
-  - Color correction: what the automatic steps measured and changed (in auto mode, also the strengths it chose).
+  - Color correction: what the automatic steps measured and changed (in auto mode, also the strengths it chose);
+  - PicoTeka: the gallery index summary (“Gallery index: …”) after each scan; without Debug it is written only when
+    ComfyUI starts, on **Rescan** and when a folder is added.
 
   Loading a picture into the panel, step by step, goes to the browser console.
 

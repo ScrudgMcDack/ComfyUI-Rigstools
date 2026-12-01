@@ -4,6 +4,30 @@
 
 All notable changes to Rigstools. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] — 2026-12-01
+### Added
+- PicoTeka: **the menu of a picture** — a right click on a thumbnail or on the picture in the viewer, or the “**⋯
+  More**” button on the card. It holds all you can do with a picture or a selected group: Workflow, copying, rating,
+  tags, moving, posting to Civitai, file data, deleting. Actions for one picture only are inactive for a group.
+- PicoTeka: **copy the picture** to the clipboard (Ctrl + C; as PNG, without the generation data; one picture at a
+  time) and **copy file paths** (from this computer only).
+- PicoTeka: the status bar shows under the middle of the grid how many pictures are shown and how many are
+  **selected**; the GitHub mark says “Found a bug or looking for updates?”.
+
+### Changed
+- PicoTeka: the layout of the controls has been rethought — most of them are now in the menu of a picture and under
+  the “**⋯ More**” button on the right panel.
+- PicoTeka: the top bar of the gallery keeps **Compare** and **Rescan**, the viewer keeps the rating, both “to
+  workflow” buttons, Fit, zoom and Parameters; the rest is in the menu of a picture and on the keys. The card has the
+  main buttons and More; Copy parameters and File data moved to the menu. To Civitai is now **Publish to Civitai**.
+- PicoTeka: in the menu of a picture the tags open as a submenu beside it; the T key opens the list at the current
+  picture.
+- The gallery index summary (“Gallery index: …”) goes to the log only when ComfyUI starts, on Rescan and when a folder
+  is added; after each run and on auto refresh only with Debug on.
+
+### Fixed
+- README: the item about choosing tags was written twice.
+
 ## [2.1.0] — 2026-11-26
 ### Added
 - PicoTeka: **To Civitai** — one Civitai post of the selected pictures, in the order they were selected (drag to
@@ -112,6 +136,7 @@ First public version.
   matching to a reference, manual adjustments, a histogram.
 - Output marks and output tooltips; English and Russian UI; a Debug setting for the console log.
 
+[2.2.0]: https://github.com/ScrudgMcDack/ComfyUI-Rigstools/releases/tag/v2.2.0
 [2.1.0]: https://github.com/ScrudgMcDack/ComfyUI-Rigstools/releases/tag/v2.1.0
 [2.0.1]: https://github.com/ScrudgMcDack/ComfyUI-Rigstools/releases/tag/v2.0.1
 [2.0.0]: https://github.com/ScrudgMcDack/ComfyUI-Rigstools/releases/tag/v2.0.0

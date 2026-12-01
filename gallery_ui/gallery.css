@@ -215,8 +215,12 @@ canvas.px { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
 .bar { width: 140px; height: 5px; background: rgba(255, 255, 255, .08); border-radius: 3px; overflow: hidden } .bar i { display: block; height: 100%; background: var(--c2) }
 /* index state: yellow pulsing = scanning, green steady = up to date, red pulsing = a problem (details in the tooltip) */
 /* the GitHub mark: a white circle with the dark cat (the cat is the background showing through) */
-.gh { display: flex; color: #d6d9e0; border-radius: 50% } .gh:hover { color: #fff }
-.gh svg { width: 18px; height: 18px }
+.gh { display: flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; white-space: nowrap }
+.gh svg { width: 18px; height: 18px; color: #d6d9e0; flex: none } .gh:hover, .gh:hover svg { color: #fff }
+/* shown / selected: under the middle of the grid (left is set from the grid), not of the whole window */
+.status { position: relative } #st-shown { position: absolute; transform: translateX(-50%); white-space: nowrap }
+#st-shown { display: flex; align-items: center } #st-shown .on { color: var(--c3); font-weight: 600 }
+@media (max-width: 900px) { .gh > span { display: none } }
 #st-scan { display: flex; align-items: center; gap: 7px; white-space: nowrap } #st-scan > span { display: flex; align-items: center; gap: 8px }
 #st-scan .bar { display: inline-block } #st-scan.bad { color: #ffb3c0; cursor: help }
 .sdot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; background: var(--c4); --pulse: rgba(123, 220, 140, .55) }
@@ -376,7 +380,7 @@ table.cmp tr.d td:first-child { color: #ffb74d } table.cmp mark { background: #3
 .zs:focus-visible .zs-thumb { box-shadow: 0 0 0 2px var(--accent-line) }
 .zs.anim .zs-thumb { transition: left .22s cubic-bezier(.3, 0, .2, 1) } .zs.anim .zs-track i { transition: width .22s cubic-bezier(.3, 0, .2, 1) }
 .v-zoom:empty { display: none }
-.v-top.shrink1 #v-img-wf > span, .v-top.shrink1 #v-par-wf > span, .v-top.shrink2 #v-tags > span, .v-top.shrink2 #v-info > span,
+.v-top.shrink1 #v-img-wf > span, .v-top.shrink1 #v-par-wf > span, .v-top.shrink2 #v-info > span,
 .v-top.shrink3 #v-title, .v-top.shrink4 .zs, .v-top .ic.alt { display: none }
 .v-top.shrink1 #v-img-wf > .ic:not(.alt), .v-top.shrink1 #v-par-wf > .ic:not(.alt) { display: none }
 .v-top.shrink1 .ic.alt { display: inline-block }
@@ -421,11 +425,10 @@ table.cmp tr.d td:first-child { color: #ffb74d } table.cmp mark { background: #3
 
 /* to Civitai */
 .btn.civ .ic, #b-civ .ic, #v-civ .ic, .btn.civ-send .ic { color: var(--c3) }
-.top.tshrink1 .zl, .top.tshrink2 #b-civ > span, .top.tshrink2 #b-move > span, .top.tshrink3 #b-tags > span,
-.top.tshrink3 #b-rate > span, .top.tshrink4 #b-del > span, .top.tshrink4 #rescan > span, .top.tshrink5 #b-compare > span, .top.tshrink6 #zoom .zs { display: none }
+.top.tshrink1 .zl, .top.tshrink2 #rescan > span, .top.tshrink3 #b-compare > span, .top.tshrink4 #zoom .zs { display: none }
 /* the count of the selected at the Compare icon, when the button has no name */
 #b-compare { position: relative } #b-compare .cnt { display: none }
-.top.tshrink5 #b-compare .cnt { display: block; position: absolute; top: -6px; right: -6px; min-width: 14px; height: 14px; padding: 0 3px;
+.top.tshrink3 #b-compare .cnt { display: block; position: absolute; top: -6px; right: -6px; min-width: 14px; height: 14px; padding: 0 3px;
   border-radius: 7px; background: var(--accent); color: var(--bg); box-shadow: 0 0 0 2px var(--bg); font-size: 10px; font-weight: 650; line-height: 14px; font-style: normal; text-align: center }
 /* the viewer: Fit keeps only its icon together with Tags and Parameters */
 .v-top.shrink2 #v-fit > span, .v-top.shrink5 #v-close > span { display: none }
@@ -562,3 +565,26 @@ table.cmp tr.d td:first-child { color: #ffb74d } table.cmp mark { background: #3
 @keyframes rig-dot { 0%, 100% { opacity: .3; transform: scale(.5); box-shadow: 0 0 0 rgba(76, 201, 240, 0) }
   40% { opacity: 1; transform: scale(1); box-shadow: 0 0 5px rgba(76, 201, 240, .9) } }
 .civ-state.ok { color: var(--c4) } .civ-state.ok a { color: var(--accent); margin-left: 4px }
+
+/* "Again": the menu at the button — seed, how many times, the number of jobs, Queue */
+.again-menu { padding: 10px 12px; gap: 10px; min-width: 260px }
+.again-menu .ag-h { font-weight: 650 } .again-menu .ag-r { display: flex; align-items: center; justify-content: space-between; gap: 16px }
+.again-menu .ag-l { color: var(--label) } .again-menu .seg span { padding: 0 11px; line-height: 26px }
+.again-menu .ag-f { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 2px }
+.btn.again .ic, #b-again .ic, #v-again .ic { color: var(--c2) }
+
+/* the menu of a picture (a right click, More in the card): groups, icons in the colours of the card's buttons, keys */
+.pic-menu { position: fixed; z-index: 70; min-width: 260px; padding: 4px; display: block }
+.pic-menu .pm-t { padding: 7px 10px 6px; font-weight: 650; border-bottom: 1px solid var(--outline); margin: -4px -4px 4px }
+.pic-menu .pm-g { padding: 6px 10px 3px; color: var(--muted); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em }
+.pic-menu .pm-i { display: flex; align-items: center; gap: 9px; padding: 6px 10px; border-radius: 6px; white-space: nowrap; cursor: pointer }
+.pic-menu .pm-i:hover, .pic-menu .pm-i.hi { background: rgba(255, 255, 255, .07) }
+.pic-menu .pm-i.off { color: #5c616d; cursor: default; background: none } .pic-menu .pm-i.off .ic { opacity: .45 }
+.pic-menu .pm-i .ic { width: 15px; height: 15px; flex: none }
+.pic-menu .pm-k { margin-left: auto; padding-left: 22px; color: var(--muted); font-size: 11px; display: inline-flex }
+.pic-menu .pm-k .ic { width: 13px; height: 13px }
+.pic-menu .pm-sep { height: 1px; background: var(--outline); margin: 4px 6px }
+.pic-menu .c1 .ic { color: var(--c1) } .pic-menu .c2 .ic { color: var(--c2) } .pic-menu .c3 .ic { color: var(--c3) }
+.pic-menu .c4 .ic { color: var(--c4) } .pic-menu .pm-i.dang { color: var(--danger) }
+.pic-menu.pm-sub { min-width: 180px } .pm-stars { color: var(--c2); letter-spacing: 1px } .pm-stars i { font-style: normal; color: #3a3f4b }
+.pic-menu .pm-i.on { color: var(--accent) }
